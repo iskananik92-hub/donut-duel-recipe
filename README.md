@@ -1,10 +1,10 @@
-# Donut Duel: Recipes Go Head to Head
+# Donut Duel Recipe
 
 [![make.fun · u-rainaaprilia-donut-duel-recipes-go-head-to-head-634fb6f7](https://make.fun/badge/u-rainaaprilia-donut-duel-recipes-go-head-to-head-634fb6f7.svg)](https://make.fun/bounty/u-rainaaprilia-donut-duel-recipes-go-head-to-head-634fb6f7?utm_source=github&utm_medium=readme&utm_campaign=u-rainaaprilia-donut-duel-recipes-go-head-to-head-634fb6f7)
 [![rank](https://make.fun/badge/u-rainaaprilia-donut-duel-recipes-go-head-to-head-634fb6f7/iskananik92-hub/donut-duel-recipe/rank.svg)](https://make.fun/bounty/u-rainaaprilia-donut-duel-recipes-go-head-to-head-634fb6f7/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-rainaaprilia-donut-duel-recipes-go-head-to-head-634fb6f7)
 [![reward](https://make.fun/badge/u-rainaaprilia-donut-duel-recipes-go-head-to-head-634fb6f7/iskananik92-hub/donut-duel-recipe/reward.svg)](https://make.fun/bounty/u-rainaaprilia-donut-duel-recipes-go-head-to-head-634fb6f7?utm_source=github&utm_medium=readme&utm_campaign=u-rainaaprilia-donut-duel-recipes-go-head-to-head-634fb6f7)
 
-Entry for the make.fun bounty **Donut Duel: Recipes Go Head to Head** — a complete donut recipe a beginner can actually cook from: exact ingredient amounts, a step-by-step method with times and temperatures, and a brown-butter maple glaze.
+Entry for the make.fun bounty "Donut Duel: Recipes Go Head to Head". The program writes one complete donut recipe: pandan tangzhong ring donuts — a gelatinised-starch starter keeps the crumb soft — dipped in a gula melaka (palm sugar) and coconut milk glaze, finished with toasted coconut and flaky salt. Exact amounts, proofing and frying times and temperatures, and beginner cues throughout.
 
 ## Run
 
@@ -12,11 +12,7 @@ Entry for the make.fun bounty **Donut Duel: Recipes Go Head to Head** — a comp
 node main.ts
 ```
 
-`main.ts` (Node 22) writes the recipe text to `/output/entry.txt` (or to `$MAKEFUN_OUTPUT_DIR/entry.txt` when set). No network access; the text is fixed. The recipe is 978 characters, inside the 1–1000 character gate.
-
-## The recipe
-
-Brown-butter maple donuts: a soft yeast dough (250 g bread flour, 120 ml milk at 40°C, 7 g instant yeast), risen 60 minutes, cut into rings, rested 25 minutes, fried at 175°C for 60–75 seconds per side, then dipped in a brown-butter maple glaze and sprinkled with toasted chopped hazelnuts.
+Writes the recipe to `/output/entry.txt`, or to `$MAKEFUN_OUTPUT_DIR/entry.txt` when that environment variable is set. Node 22+, no dependencies, no network.
 
 ## License
 

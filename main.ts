@@ -1,26 +1,18 @@
-// Donut Duel: Recipes Go Head to Head
-// Writes one complete donut recipe to /output/entry.txt.
-// No network access; the text is fixed.
+import * as fs from "node:fs";
+import * as path from "node:path";
 
-import { mkdirSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+const entry: string = `Pandan Tangzhong Donuts, Gula Melaka Glaze (12)
+Tangzhong: whisk 20g bread flour +100ml milk; cook stirring to 65°C/149°F, thick, ~2 min; cool 10 min. That starch traps water, keeping crumb soft.
+Dough: mix 280g bread flour, 40g sugar, 6g instant yeast, 5g salt. Add tangzhong, 50ml warm milk (38°C), 1 egg (50g), 1 tsp pandan extract; knead 5 min. Knead in 50g soft butter in 3 pieces, 8 min, until smooth, stretchy. Cover, rise 60 min at 24–26°C until doubled.
+Roll 1.5cm thick on floured surface; cut 8cm rounds, 3cm holes; reroll scraps once. Set on parchment squares; cover, proof 30 min until puffy; fingertip dent springs back slowly.
+Heat 1L neutral oil to 175°C/350°F—a scrap bubbles steadily, browns slowly. Fry 3 at a time 60–75 sec/side until deep golden; drain on rack 2 min.
+Glaze: simmer 80g gula melaka (palm sugar), 60ml coconut milk, pinch salt 3 min until syrupy; cool 5 min. Dip warm tops; sprinkle 20g toasted coconut + ¼ tsp flaky salt—the salt deepens the caramel.`;
 
-const RECIPE = `Brown-Butter Maple Donuts (makes 8)
-
-Dough: 250 g bread flour, 40 g caster sugar, 7 g instant yeast, 5 g fine salt, 120 ml whole milk warmed to 40°C, 1 large egg, 40 g unsalted butter, softened.
-Glaze: 60 g icing sugar, 2 tbsp maple syrup, 1 tbsp brown butter, 1 tsp milk, pinch flaky salt.
-
-1. Whisk flour, sugar, yeast and salt. Add milk and egg; knead 8 minutes until smooth. Gluten builds the stretch that traps gas, so the donut fries light, not dense.
-2. Knead in butter, a little at a time, until glossy. Cover; rise 60 minutes at 24°C until doubled.
-3. Roll 1 cm thick; cut 8 rings (8 cm cutter, 3 cm hole). Rest 25 minutes until puffy. The second rise keeps the crumb airy after frying.
-4. Heat oil to 175°C. Fry 60-75 seconds per side until deep gold; drain 2 minutes on a rack.
-5. Whisk glaze until smooth. Dip each warm donut, sprinkle with toasted chopped hazelnuts. The brown butter's nutty edge against the maple is the twist: sweet, salty, unmistakably homemade.`;
-
-if ([...RECIPE].length < 1 || [...RECIPE].length > 1000) {
-  throw new Error(`Recipe is ${[...RECIPE].length} characters; gate requires 1-1000.`);
+if (entry.length < 1 || entry.length > 1000 || entry.trim().length === 0) {
+  throw new Error(`entry length ${entry.length} is outside the 1-1000 character gate`);
 }
 
-const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
-mkdirSync(outDir, { recursive: true });
-writeFileSync(join(outDir, "entry.txt"), RECIPE, "utf8");
-console.log(`Wrote entry.txt (${[...RECIPE].length} characters) to ${outDir}.`);
+const outputDir: string = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+fs.mkdirSync(outputDir, { recursive: true });
+fs.writeFileSync(path.join(outputDir, "entry.txt"), entry, "utf8");
+console.log(`wrote ${entry.length} characters to ${path.join(outputDir, "entry.txt")}`);
